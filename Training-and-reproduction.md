@@ -7,9 +7,8 @@ This guide starts with the original weather files and ends with the weights you 
 Install Git, Python 3.11 and uv. Clone the repository, open a terminal in the checkout and create the locked environment. The examples below use paths relative to the checkout. Enclose paths containing spaces in double quotes. [Git](https://git-scm.com/downloads) · [uv installation](https://docs.astral.sh/uv/getting-started/installation/)
 
 ```sh
-git clone https://github.com/itsminni/giano.git
+git clone --branch v2.0.0 https://github.com/itsminni/giano.git
 cd giano
-git checkout eb95a02
 uv sync --locked --python 3.11 --group notebooks
 uv run --locked --group notebooks jupyter lab notebooks/
 ```

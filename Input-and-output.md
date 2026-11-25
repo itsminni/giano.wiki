@@ -28,7 +28,7 @@ CSV timestamps use ISO 8601 on whole hours. Explicit offsets are converted to UT
 
 ## Adapt data from another provider
 
-Check what each instrument measures before mapping columns. Giano expects station pressure in hPa and precipitation accumulated over one hour in mm. Sea-level pressure and instantaneous rain rate represent different quantities. Keep dry hours at zero and missing rainfall empty. The Swiss sample shows the two CSVs for a provider that supplies temperature and wind. [NOAA sample and provenance](https://github.com/itsminni/giano/tree/eb95a02450eb15a2bc57a3efde4be15e36edafab/examples/noaa-2024)
+Check what each instrument measures before mapping columns. Giano expects station pressure in hPa and precipitation accumulated over one hour in mm. Sea-level pressure and instantaneous rain rate represent different quantities. Keep dry hours at zero and missing rainfall empty. The Swiss sample shows the two CSVs for a provider that supplies temperature and wind. [NOAA sample and provenance](https://github.com/itsminni/giano/tree/v2.0.0/examples/noaa-2024)
 
 Count observed hours separately for each instrument. A station can have a long temperature record and a much shorter wind record. After reconstruction, hide a few observed blocks of representative lengths and compare Giano with interpolation on the same hours. [Evaluation on a new network](Model-and-evidence#evaluating-another-network)
 

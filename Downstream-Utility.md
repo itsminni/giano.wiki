@@ -14,7 +14,7 @@ Each row reports forecast MAE over 16,000 predictions from 200 origins, with rep
 | T0094 · Hourly rain (mm) | 0.301 | 0.302 | 0.296 | 0.296 |
 | T0442 · Wind direction (°) | 28.790 | 28.942 | 28.991 | 29.809 |
 
-Against interpolation, Giano lowered forecast error for temperature, humidity and rain. Interpolation scored better for pressure and wind. The historical wind benchmark includes readings flagged with quality code 140. [Full scores by mask and horizon](https://github.com/itsminni/giano/blob/eb95a02450eb15a2bc57a3efde4be15e36edafab/examples/ridge/scores.csv) · [Reconstruction evaluation](Model-and-evidence)
+Against interpolation, Giano lowered forecast error for temperature, humidity and rain. Interpolation scored better for pressure and wind. The historical wind benchmark includes readings flagged with quality code 140. [Full scores by mask and horizon](https://github.com/itsminni/giano/blob/v2.0.0/examples/ridge/scores.csv) · [Reconstruction evaluation](Model-and-evidence)
 
 ### Local observations in the repaired history
 
@@ -22,11 +22,11 @@ At T0103, poor pressure calibration drove the ensemble-only forecast MAE to 66.3
 
 ## How much past context does Ridge receive?
 
-We replayed the five station–variable pairs with seven extra days available to both repairers. Ridge still forecast from the repaired 72 hours. Giano had lower mean forecast error for temperature, humidity, pressure and rain. Interpolation scored better for wind direction. Pressure MAE was 1.591 hPa with Giano and 1.693 hPa with interpolation, with a paired 95% interval of −0.252 to +0.097 hPa for the difference. With longer histories and nearby-station summaries also fed to Ridge, pressure MAE was 1.440 and 1.450 hPa, respectively. [All five variables and forecast designs](https://github.com/itsminni/giano/blob/eb95a02450eb15a2bc57a3efde4be15e36edafab/examples/ridge/context-scores.csv)
+We replayed the five station–variable pairs with seven extra days available to both repairers. Ridge still forecast from the repaired 72 hours. Giano had lower mean forecast error for temperature, humidity, pressure and rain. Interpolation scored better for wind direction. Pressure MAE was 1.591 hPa with Giano and 1.693 hPa with interpolation, with a paired 95% interval of −0.252 to +0.097 hPa for the difference. With longer histories and nearby-station summaries also fed to Ridge, pressure MAE was 1.440 and 1.450 hPa, respectively. [All five variables and forecast designs](https://github.com/itsminni/giano/blob/v2.0.0/examples/ridge/context-scores.csv)
 
 ### Does the wind forecaster handle north correctly?
 
-At T0442, encoding bearings as sine and cosine lowered forecast MAE from 15.737° to 7.076° with Giano and from 14.829° to 6.522° with interpolation. Both Ridge fits used the same 10,648 earlier training windows and the same previously inspected evaluation cases. [Paired scores](https://github.com/itsminni/giano/blob/eb95a02450eb15a2bc57a3efde4be15e36edafab/examples/ridge/context-scores.csv)
+At T0442, encoding bearings as sine and cosine lowered forecast MAE from 15.737° to 7.076° with Giano and from 14.829° to 6.522° with interpolation. Both Ridge fits used the same 10,648 earlier training windows and the same previously inspected evaluation cases. [Paired scores](https://github.com/itsminni/giano/blob/v2.0.0/examples/ridge/context-scores.csv)
 
 ## Does more forecast training data help?
 
@@ -39,11 +39,11 @@ Ridge was trained before 2022 and evaluated in 2022. Each row averages MAE acros
 | Station pressure (hPa) | 2.914 | 1.930 | 2.179 | 1.586 |
 | Hourly rain (mm) | 0.200 | 0.195 | 0.185 | 0.185 |
 
-The 2021 reference brought Giano’s pressure error below Giano 1.0 at all four stations. Wind had too few complete histories for this comparison. [Results by fit, station and horizon](https://github.com/itsminni/giano/blob/eb95a02450eb15a2bc57a3efde4be15e36edafab/examples/ridge/learning-curve-station-context.csv) · [Results with station options off](https://github.com/itsminni/giano/blob/eb95a02450eb15a2bc57a3efde4be15e36edafab/examples/ridge/learning-curve.csv)
+The 2021 reference brought Giano’s pressure error below Giano 1.0 at all four stations. Wind had too few complete histories for this comparison. [Results by fit, station and horizon](https://github.com/itsminni/giano/blob/v2.0.0/examples/ridge/learning-curve-station-context.csv) · [Results with station options off](https://github.com/itsminni/giano/blob/v2.0.0/examples/ridge/learning-curve.csv)
 
 ### Forecast transfer to German stations
 
-A separate Ridge fitted to 2023 data forecast conditions around Hamburg and Munich in 2024–2025. Giving each of the 16 stations equal weight, local context reduced temperature forecast MAE from 2.208 to 1.820 °C and pressure MAE from 7.802 to 1.555 hPa. Humidity improved in three of the four region–year comparisons. [Regional forecast scores](https://github.com/itsminni/giano/blob/eb95a02450eb15a2bc57a3efde4be15e36edafab/examples/dwd/forecast-scores.csv)
+A separate Ridge fitted to 2023 data forecast conditions around Hamburg and Munich in 2024–2025. Giving each of the 16 stations equal weight, local context reduced temperature forecast MAE from 2.208 to 1.820 °C and pressure MAE from 7.802 to 1.555 hPa. Humidity improved in three of the four region–year comparisons. [Regional forecast scores](https://github.com/itsminni/giano/blob/v2.0.0/examples/dwd/forecast-scores.csv)
 
 ## Reproduce the study
 

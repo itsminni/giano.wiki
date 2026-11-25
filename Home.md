@@ -7,9 +7,8 @@ Giano reconstructs missing hourly observations in weather station records. It us
 With Git and uv installed, run the following commands in a terminal. Python 3.11 is the reference environment. The checkout includes the model weights and the example data. [Install uv](https://docs.astral.sh/uv/getting-started/installation/)
 
 ```sh
-git clone https://github.com/itsminni/giano.git
+git clone --branch v2.0.0 https://github.com/itsminni/giano.git
 cd giano
-git checkout eb95a02
 uv sync --locked --python 3.11
 uv run --locked giano --input examples/noaa-2024/observations.csv --stations examples/noaa-2024/stations.csv --start 2024-03-01 --end-exclusive 2024-04-01 --local-context --station-reference --variables temperature --output runs/march.nc
 ```
@@ -32,6 +31,6 @@ With both station options enabled, Giano reconstructed missing temperatures in t
 
 In the eight-station Swiss study, Giano had lower average error than calibrated neighbours at every station for temperature, wind speed and direction during 7- and 30-day gaps. On six-hour gaps, interpolation gave lower error for temperature and wind speed. [All variables, controls and transfer results](Model-and-evidence)
 
-The four notebooks use samples included with the repository. The full Trentino training and evaluation use the original observations and external weather fields. [Notebooks](https://github.com/itsminni/giano/tree/eb95a02450eb15a2bc57a3efde4be15e36edafab/notebooks) · [Meteotrentino dataset on Google Drive](https://drive.google.com/drive/folders/1DPsYf6dVRtCqxE3mDYAx4evTj0WASXK7?usp=sharing)
+The four notebooks use samples included with the repository. The full Trentino training and evaluation use the original observations and external weather fields. [Notebooks](https://github.com/itsminni/giano/tree/v2.0.0/notebooks) · [Meteotrentino dataset on Google Drive](https://drive.google.com/drive/folders/1DPsYf6dVRtCqxE3mDYAx4evTj0WASXK7?usp=sharing)
 
 Giano began at FBK’s WebValley 2025 and reached the finals of the [Premio G.F. Marilli 2026](https://projects.hackersgen.com/progetti/2026). [WebValley challenge](https://webvalley.fbk.eu/challenge/) · [Final presentation](https://www.youtube.com/live/A7KIoiKSjnU)

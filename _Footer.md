@@ -1,1 +1,1 @@
-[Home · English](Home#english) · [Home · Italiano](Home#italiano) · [GitHub](https://github.com/itsminni/giano)
+[Giano repository](https://github.com/itsminni/giano) · [Project website](https://itsminni.github.io/giano/)

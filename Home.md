@@ -1,60 +1,37 @@
 # Giano
 
-[English](#english) · [Italiano](#italiano) · [Code](https://github.com/itsminni/giano) · [Website](https://itsminni.github.io/giano/)
+Giano reconstructs missing hourly observations in weather station records. It uses the station’s surrounding history, neighbouring stations and external weather fields. Each reconstructed series retains the original readings and records the method used for each estimate.
 
-## English
+## Try Giano on three Swiss stations
 
-Giano reconstructs missing weather observations using the surrounding history,
-nearby stations and auxiliary data where available. It began at WebValley 2025
-and now covers temperature, precipitation, humidity, pressure, wind speed and
-wind direction.
+With Git and uv installed, run the following commands in a terminal. Python 3.11 is the reference environment. The checkout includes the model weights and the example data. [Install uv](https://docs.astral.sh/uv/getting-started/installation/)
 
-The current model adapts ImputeFormer, combining temporal interpolation with
-a learned correction for longer gaps. The repository includes training,
-reconstruction, comparisons with BiLSTM and interpolation, and a forecast
-experiment measuring the usefulness of the repaired histories.
+```sh
+git clone https://github.com/itsminni/giano.git
+cd giano
+git checkout eb95a02
+uv sync --locked --python 3.11
+uv run --locked giano --input examples/noaa-2024/observations.csv --stations examples/noaa-2024/stations.csv --start 2024-03-01 --end-exclusive 2024-04-01 --local-context --station-reference --variables temperature --output runs/march.nc
+```
 
-### Get started
+The March output contains 1,803 measured temperatures and 429 estimates. Open the NetCDF and compare `temperature`, `temperature_filled` and `temperature_method` to see which hours were reconstructed. Choose a fresh output filename when repeating the command.
 
-- [Install and reconstruct a series](Installation-and-Quickstart#english).
-- [Train a model](Training-and-Checkpoints#english).
-- [Use another dataset](Portability-to-New-Datasets#english).
-- [Find data, weights and experiment outputs](Release-and-Reproduction#english).
+## Work with the model and the data
 
-### Understand the project
+| What do you want to do? | Guide |
+|---|---|
+| Prepare a station network, choose units or understand why a value stayed missing | [Station data and reconstruction output](Input-and-output) |
+| Understand how Giano combines station history, other instruments and external weather | [Model architecture](Giano-Architecture) |
+| Explore the data in notebooks, train the ensemble and run it on real gaps | [Training and reproduction](Training-and-reproduction) |
+| Compare Giano with a baseline and interpret the Trentino, Swiss and German results | [Evaluation and results](Model-and-evidence) |
+| Measure how repaired histories affect a weather forecast | [Ridge forecast study](Downstream-Utility) |
 
-- [Model and repository structure](Giano-Architecture#english).
-- [Data format and preprocessing](Data-Contract#english).
-- [Evaluation protocol](Evaluation-Protocol#english) and [results](Results-and-Evidence#english).
-- [Effect on subsequent forecasts](Downstream-Utility#english).
-- [Project story and team — website](https://itsminni.github.io/giano/?tab=storia).
-- [Website and station data](Website-Station-Page#english).
-- [Glossary and references](Glossary-and-Sources#english).
+## Results at a glance
 
-## Italiano
+With both station options enabled, Giano reconstructed missing temperatures in the historical Trentino evaluation with a mean absolute error of **1.894 °C** and station pressure with **4.358 hPa**. The same-hour figures for Giano 1.0 were 4.680 °C and 5.987 hPa.
 
-Giano ricostruisce le osservazioni meteo mancanti usando lo storico circostante,
-le stazioni vicine e i dati ausiliari disponibili. Nato a WebValley 2025, oggi
-copre temperatura, precipitazione, umidità, pressione, velocità e direzione del vento.
+In the eight-station Swiss study, Giano had lower average error than calibrated neighbours at every station for temperature, wind speed and direction during 7- and 30-day gaps. On six-hour gaps, interpolation gave lower error for temperature and wind speed. [All variables, controls and transfer results](Model-and-evidence)
 
-Il modello attuale adatta ImputeFormer, combinando l'interpolazione temporale
-con una correzione appresa per le lacune più lunghe. La repository comprende
-training, ricostruzione, confronti con BiLSTM e interpolazione e un esperimento
-previsivo che misura l'utilità degli storici ricostruiti.
+The four notebooks use samples included with the repository. The full Trentino training and evaluation use the original observations and external weather fields. [Notebooks](https://github.com/itsminni/giano/tree/eb95a02450eb15a2bc57a3efde4be15e36edafab/notebooks) · [Meteotrentino dataset on Google Drive](https://drive.google.com/drive/folders/1DPsYf6dVRtCqxE3mDYAx4evTj0WASXK7?usp=sharing)
 
-### Per iniziare
-
-- [Installazione e ricostruzione di una serie](Installation-and-Quickstart#italiano).
-- [Addestramento del modello](Training-and-Checkpoints#italiano).
-- [Utilizzo di altri dataset](Portability-to-New-Datasets#italiano).
-- [Dati, pesi e risultati degli esperimenti](Release-and-Reproduction#italiano).
-
-### Per approfondire
-
-- [Modello e struttura del codice](Giano-Architecture#italiano).
-- [Formato e preparazione dei dati](Data-Contract#italiano).
-- [Protocollo di valutazione](Evaluation-Protocol#italiano) e [risultati](Results-and-Evidence#italiano).
-- [Effetto sulle previsioni successive](Downstream-Utility#italiano).
-- [Storia e team — sito](https://itsminni.github.io/giano/?tab=storia).
-- [Sito e dati delle stazioni](Website-Station-Page#italiano).
-- [Glossario e riferimenti](Glossary-and-Sources#italiano).
+Giano began at FBK’s WebValley 2025 and reached the finals of the [Premio G.F. Marilli 2026](https://projects.hackersgen.com/progetti/2026). [WebValley challenge](https://webvalley.fbk.eu/challenge/) · [Final presentation](https://www.youtube.com/live/A7KIoiKSjnU)
